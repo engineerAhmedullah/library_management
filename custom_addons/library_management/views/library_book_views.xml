@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Tree View -->
+    <record id="view_library_book_tree" model="ir.ui.view">
+        <field name="name">library.book.list</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <list string="Books" multi_edit="1">
+                <field name="title"/>
+                <field name="isbn"/>
+                <field name="category_id"/>
+                <field name="price_with_tax" sum="Total"/>
+                <field name="status"
+                       widget="badge"
+                       decoration-danger="status == 'lost'"
+                       decoration-success="status == 'available'"
+                       decoration-warning="status == 'borrowed'"/>
+                <field name="is_available" widget="boolean_toggle"/>
+                <field name="age_years"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_library_book_form" model="ir.ui.view">
+        <field name="name">library.book.form</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <form string="Book">
+                <header>
+
+                    <button name="action_borrow_book"
+                            type="object"
+                            string="Borrow"
+                            class="btn-primary"
+                            invisible="status not in ['available', 'draft']"/>
+
+                    <button name="action_return_book"
+                            type="object"
+                            string="Return"
+                            class="btn-success"
+                            invisible="status != 'borrowed'"/>
+
+                    <field name="status"
+                           widget="statusbar"
+                           statusbar_visible="draft,available,borrowed,lost"/>
+
+                </header>
+
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="title" placeholder="Title..."/>
+                        </h1>
+                        <h3>
+                            <field name="subtitle" placeholder="Subtitle"/>
+                        </h3>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="isbn"
+                                   placeholder="e.g., 978-3-16-148410-0"/>
+                            <field name="category_id"/>
+                            <field name="tag_ids" widget="many2many_tags"/>
+                            <field name="pages"/>
+                            <field name="publish_date"/>
+                        </group>
+
+                        <group>
+                            <field name="price"/>
+                            <field name="tax_rate"/>
+                            <field name="price_with_tax" readonly="1"/>
+                            <field name="price_company"
+                                   readonly="1"
+                                   invisible="1"/>
+                            <field name="is_available"
+                                   widget="boolean_toggle"/>
+                            <field name="last_borrowed"
+                                   readonly="1"/>
+                            <field name="age_years"
+                                   readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+
+                        <page string="Description">
+                            <field name="description"
+                                   placeholder="Write a brief description..."/>
+                        </page>
+
+                        <page string="Borrow History">
+                            <field name="borrow_ids"
+                                   context="{'default_book_id': id}">
+                                <list>
+                                    <field name="borrower_name"/>
+                                    <field name="borrow_date"/>
+                                    <field name="expected_return_date"/>
+                                    <field name="return_date"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Internal"
+                              groups="library_management.group_librarian">
+                            <field name="internal_notes"/>
+                        </page>
+
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="view_library_book_search" model="ir.ui.view">
+        <field name="name">library.book.search</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <search string="Books">
+                <field name="title"/>
+                <field name="isbn"/>
+                <field name="category_id"/>
+                <field name="tag_ids"/>
+                <filter name="available" string="Available" domain="[('is_available', '=', True)]"/>
+                <filter name="borrowed" string="Borrowed" domain="[('status', '=', 'borrowed')]"/>
+                <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                <filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_library_book" model="ir.actions.act_window">
+        <field name="name">Books</field>
+        <field name="res_model">library.book</field>
+        <field name="view_mode">kanban,list,form,graph,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add your first book!
+            </p>
+            <p>
+                Start managing your library collection.
+            </p>
+        </field>
+    </record>
+
+</odoo>

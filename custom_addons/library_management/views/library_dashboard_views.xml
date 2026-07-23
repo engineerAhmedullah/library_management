@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_library_dashboard" model="ir.actions.act_window">
+        <field name="name">Library Dashboard</field>
+        <field name="res_model">library.book</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('library_management.view_library_book_kanban')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('library_management.view_library_book_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('library_management.view_library_book_form')})]"/>
+    </record>
+</odoo>

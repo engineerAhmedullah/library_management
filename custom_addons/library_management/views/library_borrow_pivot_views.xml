@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_library_borrow_pivot" model="ir.ui.view">
+        <field name="name">library.borrow.pivot</field>
+        <field name="model">library.borrow</field>
+        <field name="arch" type="xml">
+            <pivot string="Borrow Statistics" sample="1">
+                <field name="state" />
+                <field name="book_id" />
+                <field name="borrow_date" />
+<!--                <field name="__count" />-->
+            </pivot>
+        </field>
+    </record>
+</odoo>

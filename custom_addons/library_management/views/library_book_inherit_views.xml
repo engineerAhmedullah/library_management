@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit the book form to add publisher field after title -->
+    <record id="view_library_book_form_inherit" model="ir.ui.view">
+        <field name="name">library.book.form.inherit</field>
+        <field name="model">library.book</field>
+        <field name="inherit_id" ref="library_management.view_library_book_form"/>
+        <field name="arch" type="xml">
+            <field name="title" position="after">
+                <field name="publisher"/>
+            </field>
+        </field>
+    </record>
+</odoo>

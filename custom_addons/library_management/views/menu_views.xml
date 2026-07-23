@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_library_root" name="Library" sequence="10" web_icon="library_management,static/description/icon.png"/>
+
+    <menuitem id="menu_library_books" name="Books" parent="menu_library_root"
+              action="action_library_book" sequence="10"/>
+
+    <menuitem id="menu_library_categories" name="Categories" parent="menu_library_root"
+              action="action_library_category" sequence="20"/>
+
+
+    <menuitem id="menu_library_tags" name="Tags" parent="menu_library_root"
+              action="action_library_tag" sequence="30"/>
+
+    <menuitem id="menu_library_borrow_history" name="Borrow History" parent="menu_library_root"
+              action="action_library_borrow" sequence="40"/>
+    <menuitem id="menu_library_dashboard" name="Dashboard" parent="menu_library_root"
+          action="action_library_dashboard" sequence="5"/>
+
+
+</odoo>

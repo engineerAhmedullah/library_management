@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_library_book_user,library.book.user,model_library_book,base.group_user,1,1,1,1
+access_library_category_user,library.category.user,model_library_category,base.group_user,1,1,1,1
+access_library_tag_user,library.tag.user,model_library_tag,base.group_user,1,1,1,1
+access_library_borrow_user,library.borrow.user,model_library_borrow,base.group_user,1,1,1,1
+access_library_borrow_wizard_user,library.borrow.wizard.user,model_library_borrow_wizard,base.group_user,1,1,1,1
+access_library_export_mixin_user,library.export.mixin.user,model_library_export_mixin,base.group_user,1,0,0,0

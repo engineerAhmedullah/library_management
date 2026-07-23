@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_library_borrow_calendar" model="ir.ui.view">
+        <field name="name">library.borrow.calendar</field>
+        <field name="model">library.borrow</field>
+        <field name="arch" type="xml">
+            <calendar string="Borrow Schedule" date_start="borrow_date" date_stop="expected_return_date"
+                      color="state" quick_create="0">
+                <field name="borrower_name"/>
+                <field name="book_id"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+</odoo>

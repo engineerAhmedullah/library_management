@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_library_book_kanban" model="ir.ui.view">
+        <field name="name">library.book.kanban</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="status">
+
+                <field name="title"/>
+                <field name="isbn"/>
+                <field name="category_id"/>
+                <field name="status"/>
+                <field name="price_with_tax"/>
+                <field name="is_available"/>
+                <field name="tag_ids"/>
+
+                <templates>
+                    <t t-name="card">
+
+                        <div class="oe_kanban_global_click">
+
+                            <div class="o_kanban_record_top">
+                                <div class="o_kanban_record_headings">
+
+                                    <strong class="o_kanban_record_title">
+                                        <field name="title"/>
+                                    </strong>
+
+                                </div>
+
+                                <field name="status"
+                                       widget="badge"
+                                       decoration-success="status == 'available'"
+                                       decoration-warning="status == 'borrowed'"
+                                       decoration-danger="status == 'lost'"/>
+                            </div>
+
+                            <div class="mt-2">
+                                <strong>ISBN: </strong>
+                                <field name="isbn"/>
+                            </div>
+
+                            <div class="mt-1">
+                                <strong>Category: </strong>
+                                <field name="category_id"/>
+                            </div>
+
+                            <div class="mt-1">
+                                <strong>Price: </strong>
+                                <field name="price_with_tax"/>
+                            </div>
+
+                            <div class="mt-2">
+                                <field name="tag_ids"
+                                       widget="many2many_tags"/>
+                            </div>
+
+                            <div class="mt-2">
+                                <strong>Available: </strong>
+                                <field name="is_available"
+                                       widget="boolean_toggle"/>
+                            </div>
+
+                        </div>
+
+                    </t>
+                </templates>
+
+            </kanban>
+        </field>
+    </record>
+</odoo>
